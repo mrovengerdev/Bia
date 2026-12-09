@@ -444,6 +444,7 @@ struct RegistrationView: View {
             !profile.firstName.trimmingCharacters(in: .whitespaces).isEmpty
                 && !profile.lastName.trimmingCharacters(in: .whitespaces).isEmpty
                 && isAdult
+                && profile.sexAtBirth != nil
         case 1:
             emailIsValid && phoneIsValid
         default:

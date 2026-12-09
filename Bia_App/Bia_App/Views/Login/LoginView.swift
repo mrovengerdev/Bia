@@ -103,7 +103,7 @@ struct LoginView: View {
                 .fixedSize()
                 .frame(height: 93.5, alignment: .leading)
                 .accessibilityAddTraits(.isHeader)
-            Text("It's Personal.")
+            Text("It's personal now.")
                 .font(.custom("Inter-SemiBold", fixedSize: 20))
                 .frame(maxWidth: .infinity, minHeight: 25, alignment: .leading)
             HStack(alignment: .top, spacing: 3) {
@@ -148,6 +148,18 @@ struct LoginView: View {
             .buttonStyle(LoginPressStyle())
             .accessibilityLabel("Activate an existing kit")
             .accessibilityHint("Signs in with Apple, then opens kit activation")
+
+            #if DEBUG
+            Button { store.signInWithTestAccount() } label: {
+                MonoText("DEV · Use test account", size: 10, weight: .bold, color: .biaInk)
+                    .frame(height: 44)
+                    .overlay(alignment: .bottom) { Rectangle().fill(Color.biaInk).frame(height: 1) }
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(LoginPressStyle())
+            .accessibilityLabel("Use test account")
+            .accessibilityHint("Development builds only")
+            #endif
         }
         .disabled(isSigningIn)
     }

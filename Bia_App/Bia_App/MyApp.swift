@@ -1,10 +1,12 @@
 import SwiftUI
 
 @main struct MyApp: App {
-    @State private var store = AppStore()
+    /// One local store per process, opened here and owned by `AppStore`.
+    @State private var store: AppStore
 
     init() {
         BiaFonts.register()
+        _store = State(initialValue: AppStore(container: LocalStore.makeDefault()))
     }
 
     var body: some Scene {

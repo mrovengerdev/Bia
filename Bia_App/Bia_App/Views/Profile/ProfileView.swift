@@ -163,7 +163,7 @@ struct ProfileView: View {
             .padding(.bottom, 4)
             if let p = store.profile {
                 detailRow("Date of birth", BiaDateText.dotted(p.dateOfBirth))
-                detailRow("Sex at birth", p.sexAtBirth.label)
+                detailRow("Sex at birth", p.sexAtBirth?.label ?? "—")
                 detailRow("Phone", p.phone.isEmpty ? "—" : p.phone)
                 detailRow("Ships to", p.address.singleLine.isEmpty ? "—" : p.address.singleLine)
                 if !p.primaryCareProvider.isEmpty {
@@ -249,6 +249,7 @@ private struct EditProfileSheet: View {
     private var canSave: Bool {
         !draft.firstName.trimmingCharacters(in: .whitespaces).isEmpty
             && !draft.lastName.trimmingCharacters(in: .whitespaces).isEmpty
+            && draft.sexAtBirth != nil
     }
 
     var body: some View {
@@ -271,7 +272,7 @@ private struct EditProfileSheet: View {
                     VStack(alignment: .leading, spacing: 6) {
                         MonoText("Sex at birth", size: 9, weight: .bold)
                         Picker("Sex at birth", selection: $draft.sexAtBirth) {
-                            ForEach(SexAtBirth.allCases) { Text($0.label).tag($0) }
+                            ForEach(SexAtBirth.allCases) { Text($0.label).tag(Optional($0)) }
                         }
                         .pickerStyle(.menu)
                         .labelsHidden()

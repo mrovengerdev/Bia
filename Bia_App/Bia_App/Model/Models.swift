@@ -13,14 +13,12 @@ struct AppleSession: Codable, Equatable {
 // MARK: - Patient registration (README step 1)
 
 enum SexAtBirth: String, Codable, CaseIterable, Identifiable {
-    case female, male, intersex, preferNotToSay
+    case female, male
     var id: String { rawValue }
     var label: String {
         switch self {
         case .female: "Female"
         case .male: "Male"
-        case .intersex: "Intersex"
-        case .preferNotToSay: "Prefer not to say"
         }
     }
 }
@@ -49,7 +47,7 @@ struct PatientProfile: Codable, Equatable {
     var firstName = ""
     var lastName = ""
     var dateOfBirth = Calendar.current.date(byAdding: .year, value: -35, to: .now) ?? .now
-    var sexAtBirth: SexAtBirth = .preferNotToSay
+    var sexAtBirth: SexAtBirth? = nil
     var email = ""
     var phone = ""
     var address = PostalAddress()
@@ -237,4 +235,24 @@ struct ReportShare: Codable, Equatable, Identifiable {
     var accessCode: String
 
     var isActive: Bool { revokedAt == nil && expiresAt > .now }
+}
+
+extension PatientProfile {
+    private enum CodingKeys: String, CodingKey {
+        case firstName, lastName, dateOfBirth, sexAtBirth, email, phone, address, primaryCareProvider
+    }
+
+    /// Tolerant decode: legacy or unknown `sexAtBirth` raw values decode as nil.
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        self.init()
+        firstName = try c.decodeIfPresent(String.self, forKey: .firstName) ?? firstName
+        lastName = try c.decodeIfPresent(String.self, forKey: .lastName) ?? lastName
+        dateOfBirth = try c.decodeIfPresent(Date.self, forKey: .dateOfBirth) ?? dateOfBirth
+        sexAtBirth = (try? c.decodeIfPresent(String.self, forKey: .sexAtBirth)).flatMap { $0.flatMap(SexAtBirth.init(rawValue:)) }
+        email = try c.decodeIfPresent(String.self, forKey: .email) ?? email
+        phone = try c.decodeIfPresent(String.self, forKey: .phone) ?? phone
+        address = try c.decodeIfPresent(PostalAddress.self, forKey: .address) ?? address
+        primaryCareProvider = try c.decodeIfPresent(String.self, forKey: .primaryCareProvider) ?? primaryCareProvider
+    }
 }
