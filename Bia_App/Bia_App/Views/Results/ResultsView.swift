@@ -222,3 +222,11 @@ struct SignificanceTag: View {
             .overlay(Rectangle().strokeBorder(Color.biaInk, lineWidth: 1))
     }
 }
+
+#if DEBUG
+#Preview("Locked · Kit ordered") { ResultsView().environment(AppStore.preview(.kitOrdered)) }
+#Preview("Locked · Sample shipped") { ResultsView().environment(AppStore.preview(.sampleShipped)) }
+#Preview("Locked · Sequencing") { ResultsView().environment(AppStore.preview(.sequencing)) }
+#Preview("Locked · Analysis") { ResultsView().environment(AppStore.preview(.analysis)) }
+#Preview("Report ready") { ResultsView().environment(AppStore.preview(.reportReady)) }
+#endif

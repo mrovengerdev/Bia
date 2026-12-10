@@ -45,6 +45,17 @@ final class AppStore {
         }
     }
 
+    #if DEBUG
+    /// In-memory store for SwiftUI previews: no SwiftData rows, and assigning in `init`
+    /// skips `didSet`, so the real Keychain session is never touched.
+    init(preview state: State) {
+        container = nil
+        context = nil
+        keychain = KeychainStore(service: "bio.bia.app.preview")
+        self.state = state
+    }
+    #endif
+
     // MARK: Derived
 
     var session: AppleSession? { state.session }

@@ -267,3 +267,14 @@ struct HomeView: View {
         }
     }
 }
+
+#if DEBUG
+#Preview("Order kit") { HomeView(selectedTab: .constant(.home)).environment(AppStore.preview(.orderKit)) }
+#Preview("Kit ordered") { HomeView(selectedTab: .constant(.home)).environment(AppStore.preview(.kitOrdered)) }
+#Preview("Kit activated") { HomeView(selectedTab: .constant(.home)).environment(AppStore.preview(.kitActivated)) }
+#Preview("Sample shipped") { HomeView(selectedTab: .constant(.home)).environment(AppStore.preview(.sampleShipped)) }
+#Preview("Sample received") { HomeView(selectedTab: .constant(.home)).environment(AppStore.preview(.sampleReceived)) }
+#Preview("Sequencing") { HomeView(selectedTab: .constant(.home)).environment(AppStore.preview(.sequencing)) }
+#Preview("Analysis") { HomeView(selectedTab: .constant(.home)).environment(AppStore.preview(.analysis)) }
+#Preview("Report ready") { HomeView(selectedTab: .constant(.home)).environment(AppStore.preview(.reportReady)) }
+#endif
